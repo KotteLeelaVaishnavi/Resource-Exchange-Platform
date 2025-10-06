@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIGNAN's Campus Resource Exchange</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #4CAF50;
+            --accent: #FF6B6B;
+            --warning: #FFA726;
+            --bg-light: #F8F9FE;
+            --bg-white: #FFFFFF;
+            --text-dark: #2D3436;
+            --text-light: #636E72;
+            --border: #E1E8ED;
+            --shadow: rgba(108, 99, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: var(--bg-white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200') center/cover;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.8s;
+        }
+
+        .hero .college-name {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5753d4;
+            transform: scale(1.05);
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .auth-card {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            width: 100%;
+            max-width: 450px;
+            animation: fadeIn 0.5s;
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .auth-link a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200') center/cover;
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            height: fit-content;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: var(--bg-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .resource-info {
+            padding: 1.5rem;
+        }
+
+        .resource-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .resource-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 0.5rem 0;
+        }
+
+        .resource-type.lost {
+            background: var(--accent);
+        }
+
+        .resource-type.found {
+            background: var(--secondary);
+        }
+
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 0.5rem 0;
+        }
+
+        .profile-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .profile-header {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .profile-details h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-details p {
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: slideIn 0.3s;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1500;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: var(--bg-white);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px var(--shadow);
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input-container input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); }
+            to { transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--bg-white);
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 5px 20px var(--shadow);
+                transition: left 0.3s;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .college-name {
+                font-size: 1.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                order: 2;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .chat-box {
+                width: 90vw;
+                right: 5vw;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="loadPage('home')">
+                <div class="logo-icon"><img src="vignan.jpg" alt="Vignan Logo" width="40" height="40"></div>
+                <span>VIGNAN's Resource Exchange</span>
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="loadPage('home')">Home</a></li>
+                <li><a href="#" onclick="loadPage('dashboard')">Browse Resources</a></li>
+                <li><a href="#" onclick="loadPage('upload')">Upload Resource</a></li>
+                <li><a href="#" onclick="loadPage('profile')">My Profile</a></li>
+                <li><a href="#" onclick="loadPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="mainContent">
+        <div id="homePage">
+            <section class="hero">
+                <div class="college-name">Vignan's Institute of Engineering for Women, Duvvada</div>
+                <h1>Share. Exchange. Collaborate.</h1>
+                <p>Connecting students through shared learning resources</p>
+                <a href="#" class="btn btn-primary" onclick="loadPage('login')">Get Started</a>
+            </section>
+
+            <section class="features">
+                <h2 class="section-title">What We Offer</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Buy or Sell Books</h3>
+                        <p>Browse textbooks, reference materials, and study guides. Buy used books at affordable prices or sell yours to juniors.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Share Notes & Records</h3>
+                        <p>Access lab records, practical notes, and study materials shared by seniors and peers across all departments.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Lost & Found Items</h3>
+                        <p>Report lost items like phones, earbuds, ID cards, or help others find their belongings on campus.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔧</div>
+                        <h3>Project Components</h3>
+                        <p>Exchange electronic components, Arduino kits, sensors, and other project materials with fellow students.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💻</div>
+                        <h3>Gadgets & Electronics</h3>
+                        <p>Buy, sell, or exchange laptops, tablets, calculators, and other tech gadgets within the campus community.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎒</div>
+                        <h3>Study Materials</h3>
+                        <p>Donate or borrow previous year question papers, competitive exam materials, and certification course notes.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 VIGNAN's Institute of Engineering for Women - Campus Resource Exchange Platform</p>
+        <p style="font-size:0.9rem;margin-top:0.5rem;">Duvvada, Visakhapatnam</p>
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Success</h3>
+            <p id="modalMessage">Your request has been sent!</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-widget">
+        <button class="chat-button" onclick="toggleChat()">💬</button>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <span>Support Chat</span>
+                <button style="background:none;border:none;color:white;cursor:pointer;font-size:1.2rem;" onclick="toggleChat()">✕</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <p style="color:#636E72;text-align:center;margin-top:2rem;">How can we help you today?</p>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" placeholder="Type a message..." id="chatInput" onkeypress="handleChatEnter(event)">
+                <button class="btn btn-secondary" onclick="sendMessage()" style="padding:0.5rem 1rem;">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let resources = [
+            { 
+                id: 1, 
+                title: "Engineering Mathematics - III", 
+                owner: "Priya Sharma", 
+                type: "Book", 
+                category: "Mathematics",
+                department: "CSE",
+                price: "₹350",
+                condition: "Good",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmstXdqBSEiA9Rre2IWTLVivp0uPyKxtC3Sw&s",
+                availability: "Available"
+            },
+            { 
+                id: 2, 
+                title: "Data Structures with C++", 
+                owner: "Anjali Reddy", 
+                type: "Book", 
+                category: "Computer Science",
+                department: "CSE",
+                price: "₹450",
+                condition: "Like New",
+                image: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1387724849i/289360.jpg",
+                availability: "Available"
+            },
+            { 
+                id: 3, 
+                title: "DBMS Lab Record - Complete", 
+                owner: "Kavya Devi", 
+                type: "Notes", 
+                category: "Computer Science",
+                department: "CSE",
+                price: "₹100",
+                condition: "Excellent",
+                image: "https://imgv2-2-f.scribdassets.com/img/document/436743349/original/69c1bd402a/1?v=1",
+                availability: "Available"
+            },
+            { 
+                id: 4, 
+                title: "Lost: iPhone 13 (Gray)", 
+                owner: "Sravani K", 
+                type: "Lost Item", 
+                category: "Electronics",
+                department: "ECE",
+                price: "Reward: ₹100",
+                condition: "Lost near Library",
+                image: "https://cdn.arstechnica.net/wp-content/uploads/2021/09/iPhone-13-Pro-Max-back-scaled.jpeg",
+                availability: "Lost"
+            },
+            { 
+                id: 5, 
+                title: "Found: Sony Earbuds", 
+                owner: "Meghana P", 
+                type: "Found Item", 
+                category: "Electronics",
+                department: "IT",
+                price: "Free",
+                condition: "Found in Cafeteria",
+                image: "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/18279735/cwelch_190702_3528_0005.jpg?quality=90&strip=all&crop=0,0,100,100",
+                availability: "Found"
+            },
+            { 
+                id: 6, 
+                title: "Arduino Uno R3 Kit", 
+                owner: "Harshitha M", 
+                type: "Component", 
+                category: "Electronics",
+                department: "ECE",
+                price: "₹800",
+                condition: "Gently Used",
+                image: "https://images.unsplash.com/photo-1553406830-ef2513450d76?w=400",
+                availability: "Available"
+            },
+            { 
+                id: 7, 
+                title: "Digital Electronics Notes", 
+                owner: "Sahithi B", 
+                type: "Notes", 
+                category: "Electronics",
+                department: "ECE",
+                price: "₹80",
+                condition: "Complete Semester",
+                image: "https://img1.od-cdn.com/ImageType-400/4051-1/%7B2275C5BE-4A24-4967-9F79-161D73749A36%7DIMG400.JPG",
+                availability: "Available"
+            },
+            { 
+                id: 8, 
+                title: "HP Laptop - i5, 8GB RAM", 
+                owner: "Divya Chowdary", 
+                type: "Gadget", 
+                category: "Electronics",
+                department: "CSE",
+                price: "₹15,000",
+                condition: "Excellent",
+                image: "https://5.imimg.com/data5/SELLER/Default/2022/12/GB/OV/WS/8677186/hp-820-1-500x500.jpg",
+                availability: "Available"
+            },
+            { 
+                id: 9, 
+                title: "Object Oriented Programming in C++", 
+                owner: "Swathi Rao", 
+                type: "Book", 
+                category: "Computer Science",
+                department: "IT",
+                price: "₹400",
+                condition: "Good",
+                image: "https://pragationline.com/wp-content/uploads/2020/10/N4446.jpg",
+                availability: "Available"
+            },
+            { 
+                id: 10, 
+                title: "Lost: College ID Card", 
+                owner: "Tejaswini L", 
+                type: "Lost Item", 
+                category: "Documents",
+                department: "CSE",
+                price: "No Reward",
+                condition: "Lost in Classroom",
+                image: "https://cpimg.tistatic.com/10944495/b/4/PVC-College-ID-Card..jpg",
+                availability: "Lost"
+            },
+            { 
+                id: 11, 
+                title: "Microprocessors & Microcontrollers", 
+                owner: "Manasa K", 
+                type: "Book", 
+                category: "Electronics",
+                department: "ECE",
+                price: "₹380",
+                condition: "Good",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCbzCnmFIpFqlendCyotX-oNMc_yqYCZRi7w&s",
+                availability: "Available"
+            },
+            { 
+                id: 12, 
+                title: "Python Programming Notes", 
+                owner: "Alekhya P", 
+                type: "Notes", 
+                category: "Computer Science",
+                department: "IT",
+                price: "₹120",
+                condition: "Handwritten + Typed",
+                image: "https://imgv2-1-f.scribdassets.com/img/document/659469682/original/596dd0852f/1?v=1",
+                availability: "Available"
+            }
+        ];
+
+        let userResources = [];
+
+        const demoCredentials = {
+            email: "student@vignan.edu",
+            password: "vignan123"
+        };
+
+        function loadPage(page) {
+            const mainContent = document.getElementById('mainContent');
+            
+            switch(page) {
+                case 'home':
+                    location.reload();
+                    break;
+                case 'login':
+                    mainContent.innerHTML = getLoginPage();
+                    break;
+                case 'register':
+                    mainContent.innerHTML = getRegisterPage();
+                    break;
+                case 'dashboard':
+                    if (!currentUser) {
+                        showModal('Please Login', 'You need to login first to access the dashboard.');
+                        setTimeout(() => {
+                            closeModal();
+                            loadPage('login');
+                        }, 2000);
+                        return;
+                    }
+                    mainContent.innerHTML = getDashboardPage();
+                    renderResources();
+                    break;
+                case 'upload':
+                    if (!currentUser) {
+                        showModal('Please Login', 'You need to login first to upload resources.');
+                        setTimeout(() => {
+                            closeModal();
+                            loadPage('login');
+                        }, 2000);
+                        return;
+                    }
+                    mainContent.innerHTML = getUploadPage();
+                    break;
+                case 'profile':
+                    if (!currentUser) {
+                        showModal('Please Login', 'You need to login first to view your profile.');
+                        setTimeout(() => {
+                            closeModal();
+                            loadPage('login');
+                        }, 2000);
+                        return;
+                    }
+                    mainContent.innerHTML = getProfilePage();
+                    renderUserResources();
+                    break;
+                case 'contact':
+                    mainContent.innerHTML = getContactPage();
+                    break;
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        function getLoginPage() {
+            return `
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <h2>Welcome Back!</h2>
+                        <p style="text-align:center;color:var(--text-light);margin-bottom:1.5rem;">
+                            Login to access VIGNAN's Resource Exchange Platform
+                        </p>
+                        <div style="background:#e3f2fd;padding:1rem;border-radius:10px;margin-bottom:1.5rem;font-size:0.9rem;">
+                            <strong>Demo Login Credentials:</strong><br>
+                            📧 Email: student@vignan.edu<br>
+                            🔑 Password: vignan123
+                        </div>
+                        <form onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="loginEmail" value="student@vignan.edu" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="loginPassword" value="vignan123" required>
+                            </div>
+                            <button type="submit" class="btn btn-secondary" style="width:100%">Login</button>
+                        </form>
+                        <div class="auth-link">
+                            <p>Don't have an account? <a href="#" onclick="loadPage('register')">Register here</a></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getRegisterPage() {
+            return `
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <h2>Create Account</h2>
+                        <p style="text-align:center;color:var(--text-light);margin-bottom:1.5rem;">
+                            Join VIGNAN's Resource Exchange Community
+                        </p>
+                        <form onsubmit="handleRegister(event)">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="regName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>College Email</label>
+                                <input type="email" id="regEmail" pattern=".*@vignan\\.edu$" 
+                                       title="Must be a VIGNAN email ending with @vignan.edu" 
+                                       placeholder="yourname@vignan.edu" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Department</label>
+                                <select id="regDept" required>
+                                    <option value="">Select Department</option>
+                                    <option value="CSE">Computer Science Engineering</option>
+                                    <option value="IT">Information Technology</option>
+                                    <option value="ECE">Electronics & Communication</option>
+                                    <option value="EEE">Electrical & Electronics</option>
+                                    <option value="CIVIL">Civil Engineering</option>
+                                    <option value="MECH">Mechanical Engineering</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Year</label>
+                                <select id="regYear" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1">First Year</option>
+                                    <option value="2">Second Year</option>
+                                    <option value="3">Third Year</option>
+                                    <option value="4">Fourth Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="regPassword" minlength="6" 
+                                       placeholder="Minimum 6 characters" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm Password</label>
+                                <input type="password" id="regConfirmPassword" minlength="6" 
+                                       placeholder="Re-enter password" required>
+                            </div>
+                            <button type="submit" class="btn btn-secondary" style="width:100%">Register</button>
+                        </form>
+                        <div class="auth-link">
+                            <p>Already have an account? <a href="#" onclick="loadPage('login')">Login here</a></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getDashboardPage() {
+            return `
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <h1>Welcome, ${currentUser.name}!</h1>
+                        <p>Discover and share resources with your VIGNAN peers</p>
+                        <div class="search-bar">
+                            <input type="text" placeholder="Search books, notes, lost items, gadgets..." 
+                                   id="searchInput" onkeyup="filterResources()">
+                            <button class="btn btn-primary" onclick="filterResources()">Search</button>
+                        </div>
+                    </div>
+                    <div class="dashboard-content">
+                        <aside class="sidebar">
+                            <h3>Filters</h3>
+                            <div class="filter-group">
+                                <label>Department</label>
+                                <select id="deptFilter" onchange="filterResources()">
+                                    <option value="">All Departments</option>
+                                    <option value="CSE">CSE</option>
+                                    <option value="IT">IT</option>
+                                    <option value="ECE">ECE</option>
+                                    <option value="EEE">EEE</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Type</label>
+                                <select id="typeFilter" onchange="filterResources()">
+                                    <option value="">All Types</option>
+                                    <option value="Book">Books</option>
+                                    <option value="Notes">Notes & Records</option>
+                                    <option value="Component">Components</option>
+                                    <option value="Gadget">Gadgets</option>
+                                    <option value="Lost Item">Lost Items</option>
+                                    <option value="Found Item">Found Items</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Category</label>
+                                <select id="categoryFilter" onchange="filterResources()">
+                                    <option value="">All Categories</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Documents">Documents</option>
+                                </select>
+                            </div>
+                        </aside>
+                        <div>
+                            <div class="spinner" id="loadingSpinner"></div>
+                            <div class="resource-grid" id="resourceGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getUploadPage() {
+            return `
+                <div class="dashboard">
+                    <div class="auth-card" style="max-width:700px;margin:2rem auto;">
+                        <h2>Upload New Resource</h2>
+                        <p style="text-align:center;color:var(--text-light);margin-bottom:1.5rem;">
+                            Share books, notes, or report lost/found items
+                        </p>
+                        <form onsubmit="handleUpload(event)">
+                            <div class="form-group">
+                                <label>Resource Title</label>
+                                <input type="text" id="uploadTitle" 
+                                       placeholder="e.g., Data Structures Book, Lost Phone, etc." required>
+                            </div>
+                            <div class="form-group">
+                                <label>Type</label>
+                                <select id="uploadCategory" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Book">Book</option>
+                                    <option value="Notes">Notes/Records</option>
+                                    <option value="Component">Project Component</option>
+                                    <option value="Gadget">Gadget/Electronics</option>
+                                    <option value="Lost Item">Lost Item</option>
+                                    <option value="Found Item">Found Item</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Department/Field</label>
+                                <select id="uploadDept" required>
+                                    <option value="">Select Department</option>
+                                    <option value="CSE">CSE</option>
+                                    <option value="IT">IT</option>
+                                    <option value="ECE">ECE</option>
+                                    <option value="EEE">EEE</option>
+                                    <option value="CIVIL">CIVIL</option>
+                                    <option value="MECH">MECH</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Price (for sale items) / Reward (for lost items)</label>
+                                <input type="text" id="uploadPrice" placeholder="e.g., ₹500 or Free">
+                            </div>
+                            <div class="form-group">
+                                <label>Condition / Details</label>
+                                <input type="text" id="uploadCondition" 
+                                       placeholder="e.g., Good condition, Found near library" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="uploadDesc" rows="4" 
+                                          placeholder="Provide detailed information..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Image URL (optional)</label>
+                                <input type="url" id="uploadImage" 
+                                       placeholder="https://example.com/image.jpg">
+                            </div>
+                            <button type="submit" class="btn btn-secondary" style="width:100%">Upload Resource</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getProfilePage() {
+            return `
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-pic">👤</div>
+                        <div class="profile-details">
+                            <h2>${currentUser.name}</h2>
+                            <p><strong>Department:</strong> ${currentUser.department}</p>
+                            <p><strong>Year:</strong> ${currentUser.year}</p>
+                            <p><strong>Email:</strong> ${currentUser.email}</p>
+                            <p><strong>College:</strong> VIGNAN's Institute of Engineering for Women</p>
+                            <button class="btn btn-secondary" style="margin-top:1rem;" 
+                                    onclick="editProfile()">Edit Profile</button>
+                        </div>
+                    </div>
+                    <h2 style="margin:2rem 0 1rem;">My Uploaded Resources</h2>
+                    <div class="resource-grid" id="userResourceGrid"></div>
+                </div>
+            `;
+        }
+
+        function getContactPage() {
+            return `
+                <div class="dashboard">
+                    <div class="auth-card" style="max-width:700px;margin:2rem auto;">
+                        <h2>About & Contact</h2>
+                        <div style="text-align:center;margin-bottom:2rem;">
+                            <div style="width:100px;height:100px;margin:0 auto 1rem;background:linear-gradient(135deg, #667EEA 0%, #764BA2 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;font-weight:bold;"><img src="vignan.jpg" alt="Vignan's College" width="100"></div>
+                        </div>
+                        <p style="text-align:center;margin-bottom:1.5rem;color:var(--text-light);line-height:1.8;">
+                            <strong>Vignan's Institute of Engineering for Women</strong> Campus Resource Exchange Platform 
+                            is dedicated to creating a collaborative learning environment where students can freely 
+                            share and access academic resources.
+                        </p>
+                        <p style="text-align:center;margin-bottom:2rem;color:var(--text-light);">
+                            📍 Location: Duvvada, Visakhapatnam, Andhra Pradesh<br>
+                            📧 Email: resourceexchange@vignan.edu<br>
+                            📞 Contact: +91-XXXX-XXXXXX
+                        </p>
+                        <h3 style="margin-bottom:1rem;">Get in Touch</h3>
+                        <form onsubmit="handleContact(event)">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" id="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="contactEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea id="contactMessage" rows="5" 
+                                          placeholder="Your feedback, questions, or suggestions..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-secondary" style="width:100%">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (email === demoCredentials.email && password === demoCredentials.password) {
+                currentUser = {
+                    name: "K Leela Vaishnavi",
+                    email: "kleelavaishnavi@gmail.com",
+                    department: 'Computer Science Engineering',
+                    branch: 'CSM',
+                    year: 'Fourth Year'
+                };
+                showModal('Login Successful', 'Welcome to VIGNAN Resource Exchange! Redirecting to dashboard...');
+                setTimeout(() => {
+                    closeModal();
+                    loadPage('dashboard');
+                }, 1500);
+            } else {
+                showModal('Login Failed', 'Invalid email or password. Please try demo credentials shown above.');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const dept = document.getElementById('regDept').value;
+            const year = document.getElementById('regYear').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showModal('Error', 'Passwords do not match!');
+                return;
+            }
+
+            if (!email.endsWith('@vignan.edu')) {
+                showModal('Error', 'Please use a valid VIGNAN email ending with @vignan.edu');
+                return;
+            }
+
+            const deptNames = {
+                'CSE': 'Computer Science Engineering',
+                'IT': 'Information Technology',
+                'ECE': 'Electronics & Communication',
+                'EEE': 'Electrical & Electronics',
+                'CIVIL': 'Civil Engineering',
+                'MECH': 'Mechanical Engineering'
+            };
+
+            currentUser = {
+                name: name,
+                email: email,
+                department: deptNames[dept] || dept,
+                year: year === '1' ? 'First Year' : year === '2' ? 'Second Year' : 
+                      year === '3' ? 'Third Year' : 'Fourth Year'
+            };
+
+            showModal('Registration Successful', 'Your account has been created! Redirecting to dashboard...');
+            setTimeout(() => {
+                closeModal();
+                loadPage('dashboard');
+            }, 1500);
+        }
+
+        function handleUpload(e) {
+            e.preventDefault();
+            const title = document.getElementById('uploadTitle').value;
+            const category = document.getElementById('uploadCategory').value;
+            const dept = document.getElementById('uploadDept').value;
+            const price = document.getElementById('uploadPrice').value || 'Contact owner';
+            const condition = document.getElementById('uploadCondition').value;
+            const imageUrl = document.getElementById('uploadImage').value;
+
+            const categoryMap = {
+                'Book': 'Computer Science',
+                'Notes': 'Computer Science',
+                'Component': 'Electronics',
+                'Gadget': 'Electronics',
+                'Lost Item': 'Electronics',
+                'Found Item': 'Electronics'
+            };
+
+            const newResource = {
+                id: resources.length + 1,
+                title: title,
+                owner: currentUser.name,
+                type: category,
+                category: categoryMap[category] || 'General',
+                department: dept,
+                price: price,
+                condition: condition,
+                image: imageUrl || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400',
+                availability: category.includes('Lost') ? 'Lost' : category.includes('Found') ? 'Found' : 'Available'
+            };
+
+            resources.unshift(newResource);
+            userResources.unshift(newResource);
+
+            showModal('Success', 'Resource uploaded successfully!');
+            setTimeout(() => {
+                closeModal();
+                loadPage('dashboard');
+            }, 1500);
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            showModal('Thank You!', 'Thank you for reaching out! We will get back to you soon.');
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+
+        function renderResources(filteredResources = null) {
+            const grid = document.getElementById('resourceGrid');
+            const spinner = document.getElementById('loadingSpinner');
+            
+            if (spinner) {
+                spinner.style.display = 'block';
+            }
+
+            setTimeout(() => {
+                if (spinner) {
+                    spinner.style.display = 'none';
+                }
+
+                const resourcesToShow = filteredResources || resources;
+                
+                if (resourcesToShow.length === 0) {
+                    grid.innerHTML = '<p style="text-align:center;color:var(--text-light);grid-column:1/-1;">No resources found matching your criteria.</p>';
+                    return;
+                }
+
+                grid.innerHTML = resourcesToShow.map(resource => {
+                    let typeClass = '';
+                    if (resource.type === 'Lost Item') typeClass = 'lost';
+                    if (resource.type === 'Found Item') typeClass = 'found';
+                    
+                    return `
+                    <div class="resource-card">
+                        <img src="${resource.image}" alt="${resource.title}" class="resource-image">
+                        <div class="resource-info">
+                            <h3>${resource.title}</h3>
+                            <p style="color:var(--text-light);font-size:0.9rem;">By ${resource.owner}</p>
+                            <span class="resource-type ${typeClass}">${resource.type}</span>
+                            <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-light);">
+                                ${resource.department} | ${resource.condition}
+                            </p>
+                            <div class="price-tag">${resource.price}</div>
+                            <button class="btn btn-secondary" style="width:100%;margin-top:1rem;" 
+                                    onclick="requestResource(${resource.id})">
+                                ${resource.type.includes('Lost') ? 'Report Found' : 
+                                  resource.type.includes('Found') ? 'Claim Item' : 'Request'}
+                            </button>
+                        </div>
+                    </div>
+                `}).join('');
+            }, 800);
+        }
+
+        function renderUserResources() {
+            const grid = document.getElementById('userResourceGrid');
+            
+            if (userResources.length === 0) {
+                grid.innerHTML = '<p style="text-align:center;color:var(--text-light);grid-column:1/-1;">You haven\'t uploaded any resources yet. <a href="#" onclick="loadPage(\'upload\')" style="color:var(--primary)">Upload your first resource</a></p>';
+                return;
+            }
+
+            grid.innerHTML = userResources.map(resource => `
+                <div class="resource-card">
+                    <img src="${resource.image}" alt="${resource.title}" class="resource-image">
+                    <div class="resource-info">
+                        <h3>${resource.title}</h3>
+                        <span class="resource-type">${resource.type}</span>
+                        <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-light);">
+                            ${resource.department}
+                        </p>
+                        <div class="price-tag">${resource.price}</div>
+                        <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+                            <button class="btn btn-secondary" style="flex:1;" 
+                                    onclick="editResource(${resource.id})">Edit</button>
+                            <button class="btn btn-primary" 
+                                    style="flex:1;background:var(--accent);color:white;" 
+                                    onclick="deleteResource(${resource.id})">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterResources() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const deptFilter = document.getElementById('deptFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+
+            const filtered = resources.filter(resource => {
+                const matchesSearch = resource.title.toLowerCase().includes(searchTerm) || 
+                                     resource.category.toLowerCase().includes(searchTerm) ||
+                                     resource.owner.toLowerCase().includes(searchTerm);
+                const matchesDept = !deptFilter || resource.department === deptFilter;
+                const matchesType = !typeFilter || resource.type === typeFilter;
+                const matchesCategory = !categoryFilter || resource.category === categoryFilter;
+
+                return matchesSearch && matchesDept && matchesType && matchesCategory;
+            });
+
+            renderResources(filtered);
+        }
+
+        function requestResource(id) {
+            const resource = resources.find(r => r.id === id);
+            let message = '';
+            
+            if (resource.type === 'Lost Item') {
+                message = `If you've found "${resource.title}", please contact ${resource.owner} to help return it!`;
+            } else if (resource.type === 'Found Item') {
+                message = `If "${resource.title}" is yours, contact ${resource.owner} to claim it!`;
+            } else {
+                message = `Your request for "${resource.title}" has been sent to ${resource.owner}. They will contact you soon!`;
+            }
+            
+            showModal('Request Sent', message);
+        }
+
+        function editResource(id) {
+            showModal('Edit Resource', 'Edit functionality will allow you to update resource details, price, and availability.');
+        }
+
+        function deleteResource(id) {
+            const confirmDelete = confirm('Are you sure you want to delete this resource?');
+            if (confirmDelete) {
+                userResources = userResources.filter(r => r.id !== id);
+                resources = resources.filter(r => r.id !== id);
+                showModal('Deleted', 'Resource has been deleted successfully.');
+                setTimeout(() => {
+                    closeModal();
+                    renderUserResources();
+                }, 1000);
+            }
+        }
+
+        function editProfile() {
+            showModal('Edit Profile', 'Profile editing feature will allow you to update your details, department, and year.');
+        }
+
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.style.display = chatBox.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const messagesContainer = document.getElementById('chatMessages');
+                const messageElement = document.createElement('div');
+                messageElement.style.cssText = 'background:var(--primary);color:white;padding:0.8rem;border-radius:10px;margin-bottom:0.5rem;max-width:80%;margin-left:auto;';
+                messageElement.textContent = message;
+                messagesContainer.appendChild(messageElement);
+                
+                input.value = '';
+                
+                setTimeout(() => {
+                    const responseElement = document.createElement('div');
+                    responseElement.style.cssText = 'background:var(--bg-light);color:var(--text-dark);padding:0.8rem;border-radius:10px;margin-bottom:0.5rem;max-width:80%;';
+                    responseElement.textContent = 'Thanks for your message! Our VIGNAN support team will get back to you soon.';
+                    messagesContainer.appendChild(responseElement);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1000);
+                
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+        }
+
+        function handleChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
